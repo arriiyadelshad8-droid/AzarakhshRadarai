@@ -1084,6 +1084,57 @@
 })();
         </script>
 
+<script>
+(function() {
+  window.analyzeAndAnswer = function(q) {
+    const clean = (typeof normalizeFa === 'function' ? normalizeFa(q) : q.toLowerCase().trim());
+    if (!clean) return { text: "سوالی ننوشتی.", meta: "آماده" };
+
+    if (/سلام|درود|ممنون|مرسی|خوبی/.test(clean)) {
+      return { text: "سلام! رادار آذرخش آماده‌ست.", meta: "ارتباط برقرار شد" };
+    }
+
+    if (/ارتباط|تماس|شماره|ایتا|سروش|بله|روبیکا/.test(clean)) {
+      return { text: "راه ارتباط با آریا دلشاد از طریق ایتا، سروش، بله و روبیکا با شماره ۰۹۱۹۲۴۰۳۱۰۳ است.", meta: "فوتر سایت" };
+    }
+
+    if (/چند فصل|تعداد فصل|فصل داره/.test(clean)) {
+      return { text: "کتاب پنج فصل دارد:\n۱. ماموریت تیتان\n۲. حلقه آگاهان\n۳. نوا\n۴. سفر به آندرومدا\n۵. نبرد نهایی", meta: "متن کتاب" };
+    }
+
+    const tokens = clean.split(/\s+/).filter(w => w.length >= 2);
+    let best = null;
+    let bestScore = 0;
+
+    if (typeof SITE_CORPUS !== 'undefined') {
+      SITE_CORPUS.forEach(item => {
+        const hay = (item.text + " " + item.source).toLowerCase();
+        let score = 0;
+        tokens.forEach(tok => {
+          if (hay.includes(tok)) score += 5;
+        });
+        if (score > bestScore) {
+          best = item;
+          bestScore = score;
+        }
+      });
+    }
+
+    if (best && bestScore >= 4) {
+      return {
+        text: "بر اساس «" + best.source + "»:\n" + best.text,
+        meta: "تطبیق با امتیاز " + bestScore
+      };
+    }
+
+    return {
+      text: "سوالت را بررسی کردم. نویسنده و کدنویس سایت آریا دلشاد است. راه ارتباط: ایتا، سروش، بله و روبیکا با شماره ۰۹۱۹۲۴۰۳۱۰۳.",
+      meta: "جستجوی کامل"
+    };
+  };
+})();
+          </script>
+
     
 </body>
 </html>
