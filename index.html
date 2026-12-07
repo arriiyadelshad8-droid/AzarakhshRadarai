@@ -868,6 +868,73 @@
   document.addEventListener('msfullscreenchange', onFsChange);
 })();
 </script>
+
+<!-- دکمه فول‌اسکرین همیشگی زیر بازگشت به صفحه اصلی -->
+<button id="radar-fs-btn" style="
+  position: fixed;
+  top: 70px;
+  left: 16px;
+  z-index: 99998;
+  background: linear-gradient(135deg, #1a2a5a, #2a4a8a);
+  color: #c5d5ff;
+  border: 1px solid #4f7cff;
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(79, 124, 255, 0.4);
+  font-family: Tahoma, sans-serif;
+">
+  فول اسکرین
+</button>
+
+<button id="radar-fs-exit" style="
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99999;
+  background: rgba(20, 30, 60, 0.85);
+  color: #aaccff;
+  border: 2px solid #4f7cff;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(79, 124, 255, 0.5);
+  align-items: center;
+  justify-content: center;
+">✕</button>
+
+<script>
+(function() {
+  const fsBtn = document.getElementById('radar-fs-btn');
+  const exitBtn = document.getElementById('radar-fs-exit');
+
+  fsBtn.addEventListener('click', function() {
+    const elem = document.documentElement;
+    if (elem.requestFullscreen) elem.requestFullscreen();
+    else if (elem.webkitRequestFullscreen) elem.webkitRequestFullscreen();
+    else if (elem.msRequestFullscreen) elem.msRequestFullscreen();
+  });
+
+  exitBtn.addEventListener('click', function() {
+    if (document.exitFullscreen) document.exitFullscreen();
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    else if (document.msExitFullscreen) document.msExitFullscreen();
+  });
+
+  function onFsChange() {
+    const isFs = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+    exitBtn.style.display = isFs ? 'flex' : 'none';
+  }
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+  document.addEventListener('msfullscreenchange', onFsChange);
+})();
+      </script>
     
 </body>
 </html>
