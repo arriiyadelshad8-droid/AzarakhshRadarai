@@ -751,6 +751,123 @@
   <span>📖</span>
   <span>بازگشت به صفحه اصلی</span>
 </a>
+<style>
+#fs-suggest-radar {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(145deg, rgba(10, 15, 35, 0.96), rgba(20, 25, 55, 0.96));
+  border: 2px solid #4f7cff;
+  border-radius: 20px;
+  padding: 16px 20px 12px;
+  box-shadow: 0 0 25px rgba(79, 124, 255, 0.45), 0 0 50px rgba(100, 80, 200, 0.25);
+  animation: radar-glow 3.5s ease-in-out infinite;
+}
+@keyframes radar-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(79, 124, 255, 0.4); }
+  50% { box-shadow: 0 0 35px rgba(100, 160, 255, 0.7), 0 0 55px rgba(120, 90, 220, 0.4); }
+}
+#fs-suggest-radar-btn {
+  background: linear-gradient(120deg, #2a3a8a, #4f7cff, #3a2a7a);
+  color: #fff;
+  border: 1px solid #7aa2ff;
+  border-radius: 14px;
+  padding: 14px 26px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(79, 124, 255, 0.5);
+  font-family: Tahoma, system-ui, sans-serif;
+  min-width: 200px;
+}
+#fs-short-text-radar {
+  color: #c5d5ff;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  font-family: Tahoma, system-ui, sans-serif;
+}
+#fs-close-radar {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  background: rgba(20, 30, 60, 0.8);
+  color: #aaccff;
+  border: 1px solid #4f7cff;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(79, 124, 255, 0.4);
+}
+#fs-exit-radar {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99999;
+  background: linear-gradient(145deg, #0a0f23, #1a2040);
+  color: #aaccff;
+  border: 2px solid #4f7cff;
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(79, 124, 255, 0.5);
+  align-items: center;
+  justify-content: center;
+}
+</style>
 
+<div id="fs-suggest-radar">
+  <button id="fs-close-radar">×</button>
+  <button id="fs-suggest-radar-btn">صفحه فول اسکرین شود؟</button>
+  <div id="fs-short-text-radar">فول اسکرین</div>
+</div>
+<button id="fs-exit-radar">✕</button>
+
+<script>
+(function() {
+  const suggest = document.getElementById('fs-suggest-radar');
+  const suggestBtn = document.getElementById('fs-suggest-radar-btn');
+  const closeBtn = document.getElementById('fs-close-radar');
+  const exitBtn = document.getElementById('fs-exit-radar');
+
+  closeBtn.addEventListener('click', e => { e.stopPropagation(); suggest.style.display = 'none'; });
+
+  suggestBtn.addEventListener('click', function() {
+    const elem = document.documentElement;
+    if (elem.requestFullscreen) elem.requestFullscreen();
+    else if (elem.webkitRequestFullscreen) elem.webkitRequestFullscreen();
+    else if (elem.msRequestFullscreen) elem.msRequestFullscreen();
+    suggest.style.display = 'none';
+  });
+
+  exitBtn.addEventListener('click', function() {
+    if (document.exitFullscreen) document.exitFullscreen();
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    else if (document.msExitFullscreen) document.msExitFullscreen();
+  });
+
+  function onFsChange() {
+    const isFs = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+    exitBtn.style.display = isFs ? 'flex' : 'none';
+  }
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+  document.addEventListener('msfullscreenchange', onFsChange);
+})();
+</script>
+    
 </body>
 </html>
